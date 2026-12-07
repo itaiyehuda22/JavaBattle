@@ -67,7 +67,7 @@ public abstract class Character {
      * @pre damage > 0.
      * @post HP >= 0
      */
-    public boolean takeDamage(int damage){
+    boolean takeDamage(int damage){
         if (defended){
             this.HP = Math.max(Math.min(this.HP - damage + DefenceHP, this.HP), 0);
             return false;
