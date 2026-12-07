@@ -16,9 +16,9 @@ public final class Main {
         Scanner input = new Scanner(System.in);
         System.out.print("Player's name: ");
         String inpName = input.nextLine();
-        Character player = new Character(inpName, 100, 5, 10,100, false, 10);
+        Character player = CharacterFactory.createCharacter(inpName);
 
-        Character enemy1 = new Character("enemy1", 30, 0, 0, 30, false, 10);
+        Character enemy1 = new Enemy("enemy1", 30);
         System.out.println("FIRST BATTLE");
         boolean firstWin = Encounter.newEncouter(player, enemy1);
         if (!firstWin){
@@ -26,10 +26,11 @@ public final class Main {
         }
         Reward.ChooseReward(player);
         System.out.println("SECOND BATTLE");
-        Character enemy2 = new Character("enemy2", 45, 0, 0, 45, false, 10);
+        Character enemy2 = new Enemy("enemy2", 45);
 
         Encounter.newEncouter(player, enemy2);
 
 
     }
+
 }

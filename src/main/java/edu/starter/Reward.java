@@ -29,23 +29,27 @@ public enum Reward {
                 System.out.println("Invalid option please choose again:");
 
             } else{
-                inputValid = true;
-                switch (selectedReward) {
-                    case HEAL:
-                        character.restoreHP(25);
-                        break;
-                    case UPGRADE_ATTACK:
-                        character.ChangeAttackDamage(character.getAttackDamage() + 2);
-                        break;
-                    
-                    default:
-                        break;
-                }
+                GiveReward(character, selectedReward);
+                return;
             }
-            
-            
         }
-
+            
     }
 
+    
+
+    static void GiveReward(Character character, Reward reward){
+        switch (reward) {
+            case HEAL:
+                character.restoreHP(25);
+                break;
+            case UPGRADE_ATTACK:
+                character.ChangeAttackDamage(character.getAttackDamage() + 2);
+                break;
+            
+            default:
+                break;
+
+        }
+    }
 }

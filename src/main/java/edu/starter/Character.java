@@ -7,7 +7,7 @@ import java.util.Scanner;
  * In postconditions, old(x) means x before the call and result means the return value.
  * Postconditions describe normal completion; fields not mentioned remain unchanged.
  */
-public class Character{
+public abstract class Character {
     private int HP;
     private int resources;
     private boolean defended;
@@ -15,21 +15,22 @@ public class Character{
     private int MaxResources;
     private  int attackDamage;
     private int MaxHP;
-    
+    private int DefenceHP;
     /**
      * @pre name != null; MaxHP > 0; 0 <= HP <= MaxHP;
      *      MaxResources >= 0; 0 <= resources <= MaxResources; attackDamage > 0.
      * @post Each varibale equals to it's constructor argument.
      */
-    public Character(String name, int HP, int resources, int MaxResources, int MaxHP, boolean defended, int attackDamage){
+    protected Character(String name, int hp, int resources, boolean defended, int maxResources, int attackDamage, int maxHP, int defenceHP) {
         this.name = name;
-        this.HP = HP;
-        this.MaxHP = MaxHP;
+        this.HP = hp;
         this.resources = resources;
-        this.MaxResources = MaxResources;
         this.defended = defended;
+        this.MaxResources = maxResources;
         this.attackDamage = attackDamage;
-    }
+        this.MaxHP = maxHP;
+        this.DefenceHP = defenceHP;
+        }   
 
 
     public int getHP(){
@@ -58,13 +59,17 @@ public class Character{
         return resources;
     }
 
+    public int getDefenceHP(){
+        return DefenceHP;
+    }
+
     /**
      * @pre damage > 0.
      * @post HP >= 0
      */
     public boolean takeDamage(int damage){
         if (defended){
-            this.HP = Math.max(this.HP - damage / 2, 0);
+            this.HP = Math.max(Math.min(this.HP - damage + DefenceHP, this.HP), 0);
             return false;
         } else{
             this.HP = Math.max(this.HP - damage, 0);
@@ -176,7 +181,7 @@ public class Character{
      *
      * @post enemy.defended == false && result == enemy.HP <= 0. all characters field are valid
      */
-    boolean Action( Character enemy, int action){
+    boolean Action(Character enemy, int action){
 
         boolean inputValid = false;
         String input;
@@ -222,5 +227,6 @@ public class Character{
         boolean knocked = enemy.HP <= 0;
         return knocked;
 
-    }
+    }      
+    
 }
