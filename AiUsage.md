@@ -1,6 +1,5 @@
 ## Usage of AI
 
-While working on the project I had many uncleared syntax of java that I could simply learn by asking an LLM what's the correct syntax. For example I didn't know the correct syntax of methods so I asked codex what's the correct one and now I know how to create methods in java.
-
-A suggestion that was given to me by codex was adding names to the characters so the console output could use this.name for the character that is making the action and enemy.name for the character being attacked.
-I added this change and changed the output lines accordingly and after I ran the program I saw that the character's names in the printed messages works correctly and as intended.
+I've asked the AI codex using GPT sol 6.2 to generate 5 suggests 5 unit test for the Character's class.
+A useful test he suggested was to check whether the special attack succeeded if the character has exactly enough resources.
+An over specified test was to check if the upgraded attack still reports knockout. Since Attack doesn't report about knockout and it is handled by the Action function, the test is not needed.
