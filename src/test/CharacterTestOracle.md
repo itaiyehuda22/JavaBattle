@@ -19,7 +19,4 @@ The homework’s Standard and Striker profiles are called Fighter and Assassin i
 | `GuardianDamageTakenBoundries` | **Part C, HP bound.** Damage below current HP leaves the difference. Damage equal to or greater than current HP leaves 0. | Hit separate Guardians starting at 130 HP for 129, 130, and 131 damage. | 1, 0, and 0 HP, respectively. |
 | `AssassinDamageTakenBoundries` | **Part C, HP bound.** Damage below current HP leaves the difference. Damage equal to or greater than current HP leaves 0. | Hit separate Assassins starting at 80 HP for 79, 80, and 81 damage. | 1, 0, and 0 HP, respectively. |
 | `EnemyDamageTakenBoundries` | **Part C, HP bound.** Damage below current HP leaves the difference. Damage equal to or greater than current HP leaves 0. | Hit separate enemies starting at 30 HP for 29, 30, and 31 damage. | 1, 0, and 0 HP, respectively. |
-| `StarterTest.clampingIsCorrect` | **`Checks.within` contract.** A value above the upper bound returns the upper bound. | Clamp 12 to the range 0–10. | Returns `10`. |
-| `StarterTest.missingNumberIsRejected` | **`ConsoleChoice.read` contract.** A line that cannot be parsed as an integer returns `-1`. | Read `abc` with allowed choices 1–4. | Returns `-1`. |
-
-The T10 test calls `Special()` directly. Verifying that the player gets another choice before the enemy acts requires an encounter-level assertion.
+|`MetamorphicPowerUpgrade`| **Metamorphic changes**| An upgraded character get's 2 bonus attack damage while a second character doesn't change, both max HP limit stays the same| create two characters and upgrade one's attack damage| character.getAttackDamage() + 2 = upgradedCharater.getAttackDamage(),  character.getMaxHP() = upgradedCharater.getMaxHP()
